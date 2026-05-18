@@ -22,7 +22,7 @@ export const SettingsProvider =
         try {
 
           const res = await axios.get(
-            "http://localhost:5000/api/settings/get"
+           `${API_URL}/api/settings/get`
           );
 
           setSettings(res.data);

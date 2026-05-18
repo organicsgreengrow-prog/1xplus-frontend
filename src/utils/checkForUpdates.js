@@ -1,5 +1,7 @@
 import axios from "axios";
 
+import API_URL from "../config/api";
+
 export const checkForUpdates =
   async () => {
 
@@ -15,7 +17,7 @@ export const checkForUpdates =
       const res =
         await axios.get(
 
-          "http://localhost:5000/api/software-updates/latest"
+          `${API_URL}/api/software-updates/latest`
 
         );
 

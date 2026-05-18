@@ -3,6 +3,7 @@ import {
 } from "react";
 
 import axios from "axios";
+import API_URL from "../../config/api";
 
 import {
   useNavigate,
@@ -18,7 +19,7 @@ export default function Login() {
 
     import.meta.env.VITE_API_URL ||
 
-    "http://localhost:5000";
+    API_URL
 
   const [formData, setFormData] =
     useState({

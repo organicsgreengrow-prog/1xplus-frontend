@@ -8,6 +8,8 @@ import {
   saveLabData,
 } from "../utils/storage";
 
+import API_URL from "../config/api";
+
 export default function Settings() {
 
   const [isSaved, setIsSaved] =

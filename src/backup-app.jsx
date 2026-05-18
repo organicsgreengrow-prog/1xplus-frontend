@@ -143,7 +143,7 @@ const [doctorName, setDoctorName] =
   const fetchPatients = async () => {
     try {
       const response = await fetch(
-        "http://localhost:5000/api/patients"
+        `${API_URL}/api/patients`
       );
 
       const data = await response.json();
@@ -158,7 +158,7 @@ const [doctorName, setDoctorName] =
   const fetchTests = async () => {
     try {
       const response = await fetch(
-        "http://localhost:5000/api/tests"
+        `${API_URL}/api/tests`
       );
 
       const data = await response.json();
@@ -173,7 +173,7 @@ const [doctorName, setDoctorName] =
     fetchPatients();
     fetchTests();
     fetchReportTemplates();
-    fetch("http://localhost:5000/api/settings")
+    fetch(fetch(`${API_URL}/api/tests`))
   .then((res) => res.json())
   .then((data) => {
 

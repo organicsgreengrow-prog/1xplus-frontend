@@ -8,7 +8,7 @@ export const fetchSoftwareConfig =
       const res =
         await axios.get(
 
-          "http://localhost:5000/api/software-config"
+          `${API_URL}/api/software-config`
 
         );
 

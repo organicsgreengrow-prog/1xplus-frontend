@@ -4,6 +4,7 @@ import {
 } from "react";
 
 import axios from "axios";
+import API_URL from "../config/api";
 
 import {
   CURRENT_VERSION,
@@ -28,8 +29,7 @@ export default function UpdateChecker() {
         const res =
           await axios.get(
 
-            "http://localhost:5000/api/software-updates/latest"
-
+           `${API_URL}/api/patients/add`
           );
 
         const latest =
