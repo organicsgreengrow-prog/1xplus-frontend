@@ -1,5 +1,5 @@
 import {
-  BrowserRouter,
+  HashRouter,
   Routes,
   Route,
 } from "react-router-dom";
@@ -42,7 +42,7 @@ export default function App() {
 
       <UpdateChecker />
 
-      <BrowserRouter>
+      <HashRouter>
 
         <Routes>
 
@@ -149,7 +149,7 @@ export default function App() {
 
         </Routes>
 
-      </BrowserRouter>
+      </HashRouter>
 
     </>
 

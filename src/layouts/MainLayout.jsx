@@ -26,12 +26,30 @@ export default function MainLayout() {
   const navigate =
     useNavigate();
 
-  // CHECK LAB STATUS
+  // ===================================
+  // LAB DATA
+  // ===================================
+
+  const lab =
+    JSON.parse(
+
+      localStorage.getItem(
+        "lab"
+      )
+
+    );
+
+  // ===================================
+  // SOFTWARE CHECKS
+  // ===================================
 
   useEffect(() => {
 
     checkLabStatus();
+
     checkForUpdates();
+
+    fetchSoftwareConfig();
 
     const interval =
       setInterval(() => {
@@ -45,7 +63,9 @@ export default function MainLayout() {
 
   }, []);
 
+  // ===================================
   // LOGOUT
+  // ===================================
 
   const logout = () => {
 
@@ -57,18 +77,13 @@ export default function MainLayout() {
       "lab"
     );
 
+    localStorage.removeItem(
+      "deviceId"
+    );
+
     navigate("/login");
 
   };
-
-  // LAB DATA
-
-  const lab =
-    JSON.parse(
-      localStorage.getItem(
-        "lab"
-      )
-    );
 
   return (
 
@@ -76,17 +91,41 @@ export default function MainLayout() {
 
       {/* SIDEBAR */}
 
-      <div className="w-72 bg-white shadow-xl p-5 flex flex-col justify-between">
+      <div className="w-72 bg-white shadow-2xl p-5 flex flex-col justify-between">
+
+        {/* TOP */}
 
         <div>
+
+          {/* LOGO */}
+
+          <div className="mb-8">
+
+            <h1 className="text-4xl font-black text-blue-600">
+
+              1XPLUS
+
+            </h1>
+
+            <p className="text-sm text-gray-400 mt-1">
+
+              Pathology Lab Software
+
+            </p>
+
+          </div>
+
+          {/* MENU */}
 
           <Sidebar />
 
         </div>
 
-        {/* LAB INFO */}
+        {/* BOTTOM */}
 
         <div className="mt-10 border-t pt-5">
+
+          {/* LAB INFO */}
 
           <p className="text-sm text-gray-400">
 
@@ -96,19 +135,55 @@ export default function MainLayout() {
 
           <h2 className="text-lg font-bold text-blue-600 mt-1">
 
-            {lab?.labName || "1XPLUS LAB"}
+            {lab?.labName ||
+              "1XPLUS LAB"}
 
           </h2>
 
-          <p className="text-sm text-gray-500 mt-1">
+          <p className="text-sm text-gray-500 mt-1 break-all">
 
             {lab?.email}
+
           </p>
 
-          {/* LOGOUT BUTTON */}
+          {/* PLAN */}
+
+          <div className="mt-5 bg-gray-100 rounded-2xl p-4">
+
+            <p className="text-sm text-gray-500">
+
+              Subscription Plan
+
+            </p>
+
+            <h3 className="text-xl font-bold capitalize text-green-600 mt-1">
+
+              {lab?.planType ||
+                "Starter"}
+
+            </h3>
+
+            <p className="text-sm text-gray-500 mt-3">
+
+              License Key
+
+            </p>
+
+            <p className="text-xs break-all text-blue-600 mt-1">
+
+              {lab?.licenseKey ||
+                "N/A"}
+
+            </p>
+
+          </div>
+
+          {/* LOGOUT */}
 
           <button
+
             onClick={logout}
+
             className="w-full mt-5 bg-red-600 hover:bg-red-700 transition-all text-white py-3 rounded-2xl font-semibold"
           >
 

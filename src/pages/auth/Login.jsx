@@ -14,6 +14,12 @@ export default function Login() {
   const navigate =
     useNavigate();
 
+  const API_URL =
+
+    import.meta.env.VITE_API_URL ||
+
+    "http://localhost:5000";
+
   const [formData, setFormData] =
     useState({
 
@@ -25,7 +31,9 @@ export default function Login() {
   const [loading, setLoading] =
     useState(false);
 
+  // =========================
   // HANDLE INPUT
+  // =========================
 
   const handleChange = (e) => {
 
@@ -40,14 +48,18 @@ export default function Login() {
 
   };
 
-  // GENERATE DEVICE ID
+  // =========================
+  // DEVICE SYSTEM
+  // =========================
 
-  const getDeviceId = () => {
+  const getDeviceInfo = () => {
 
     let deviceId =
       localStorage.getItem(
         "deviceId"
       );
+
+    // FIRST DEVICE LOGIN
 
     if (!deviceId) {
 
@@ -61,11 +73,24 @@ export default function Login() {
 
     }
 
-    return deviceId;
+    // DEVICE NAME
+
+    const deviceName =
+
+      navigator.userAgent;
+
+    return {
+
+      deviceId,
+      deviceName,
+
+    };
 
   };
 
+  // =========================
   // LOGIN
+  // =========================
 
   const handleLogin =
     async (e) => {
@@ -79,7 +104,7 @@ export default function Login() {
         const res =
           await axios.post(
 
-            "http://localhost:5000/api/auth/login",
+            `${API_URL}/api/auth/login`,
 
             {
 
@@ -89,8 +114,7 @@ export default function Login() {
               password:
                 formData.password,
 
-              deviceId:
-                getDeviceId(),
+              ...getDeviceInfo(),
 
             }
 
@@ -106,7 +130,7 @@ export default function Login() {
 
         );
 
-        // SAVE LAB DATA
+        // SAVE LAB
 
         localStorage.setItem(
 
@@ -117,6 +141,8 @@ export default function Login() {
           )
 
         );
+
+        // SUCCESS
 
         alert(
           "Login Successful ✅"
@@ -167,7 +193,7 @@ export default function Login() {
 
         </p>
 
-        {/* FORM */}
+        {/* LOGIN FORM */}
 
         <form
           onSubmit={handleLogin}
